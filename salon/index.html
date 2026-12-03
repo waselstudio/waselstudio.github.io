@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glow Studio — Hair &amp; Beauty</title>
+<meta name="description" content="Hair, nails and skin care. See our services and prices, and book on WhatsApp in seconds.">
+<style>
+  /* ====== EDIT THESE COLORS FOR EACH CLIENT ====== */
+  :root{
+    --bg:#fff8f6; --card:#ffffff; --ink:#2d1f2b; --muted:#85707e;
+    --brand:#c2577a; --brand-soft:#f8e1e8; --gold:#c9a25e; --line:#f0e0e4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  a{color:inherit}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+  h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:600}
+
+  /* Nav */
+  nav{position:sticky;top:0;background:rgba(255,248,246,.92);backdrop-filter:blur(8px);z-index:10;border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-family:Georgia,serif;font-size:1.3rem;font-weight:700;text-decoration:none}
+  .brand span{color:var(--brand)}
+  .links{display:flex;gap:18px;font-size:.92rem}
+  .links a{text-decoration:none;color:var(--muted)}
+  .links a:hover{color:var(--brand)}
+  @media(max-width:600px){.links{display:none}}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:99px;font-weight:600;text-decoration:none;border:none;cursor:pointer;font-size:1rem}
+  .btn-main{background:var(--brand);color:#fff}
+  .btn-main:hover{filter:brightness(.95)}
+  .btn-line{border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+
+  /* Hero */
+  .hero{padding:56px 0 40px}
+  .hero .wrap{display:grid;gap:32px;align-items:center}
+  .hero small{color:var(--brand);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:.75rem}
+  .hero h1{font-size:clamp(2.1rem,6vw,3.3rem);line-height:1.1;margin:10px 0 14px}
+  .hero p{color:var(--muted);max-width:440px}
+  .hero .cta{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+  .art{aspect-ratio:1/1;max-width:380px;width:100%;margin:0 auto;border-radius:48% 52% 45% 55%/55% 45% 55% 45%;background:radial-gradient(circle at 30% 30%,#ffd9e4,var(--brand) 70%);display:grid;place-items:center;font-size:110px;box-shadow:0 20px 50px rgba(194,87,122,.25)}
+  @media(min-width:760px){.hero .wrap{grid-template-columns:1.1fr .9fr}}
+
+  .strip{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--muted);font-size:.9rem}
+
+  section{padding:56px 0}
+  .head{text-align:center;margin-bottom:28px}
+  .head h2{font-size:2rem}
+  .head p{color:var(--muted)}
+
+  /* Services */
+  .filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+  .chip{padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;color:var(--ink)}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+  .services{display:grid;gap:12px}
+  @media(min-width:700px){.services{grid-template-columns:1fr 1fr}}
+  .svc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .svc h3{font-size:1rem}
+  .svc p{font-size:.85rem;color:var(--muted)}
+  .svc .right{text-align:right;flex:none}
+  .svc .price{font-weight:700;color:var(--brand)}
+  .svc button{margin-top:4px;font-size:.8rem;padding:5px 12px;border-radius:99px;border:1px solid var(--brand);color:var(--brand);background:transparent;cursor:pointer}
+  .svc button:hover{background:var(--brand-soft)}
+
+  /* Booking */
+  .booking{background:var(--ink);color:#fff;border-radius:28px;padding:32px 22px}
+  .booking .head p{color:#d8c6d1}
+  form{display:grid;gap:14px;max-width:560px;margin:0 auto}
+  .row{display:grid;gap:14px}
+  @media(min-width:560px){.row{grid-template-columns:1fr 1fr}}
+  label{font-size:.85rem;color:#e7d9e1;display:grid;gap:6px}
+  input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:none;font-size:1rem;font-family:inherit;color:var(--ink)}
+  .note{font-size:.8rem;color:#cdb9c5;text-align:center}
+
+  /* Info */
+  .info{display:grid;gap:16px}
+  @media(min-width:760px){.info{grid-template-columns:1fr 1fr 1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .card h3{margin-bottom:10px}
+  .hours div{display:flex;justify-content:space-between;font-size:.92rem;padding:3px 0}
+  .hours .today{color:var(--brand);font-weight:700}
+
+  .wa-float{position:fixed;right:16px;bottom:16px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:20}
+  .wa-float svg{width:30px;height:30px;fill:#fff}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:30px 0 90px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#">Glow<span>.</span>Studio</a>
+  <div class="links"><a href="#services">Services</a><a href="#book">Book</a><a href="#visit">Visit us</a></div>
+  <a class="btn btn-main" href="#book" style="padding:8px 16px;font-size:.9rem">Book now</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <small>Hair · Nails · Skin</small>
+    <h1>Feel good.<br>Look even better.</h1>
+    <p>A calm, modern studio for cuts, color, nails and skin care. Pick your service, choose a time, and book on WhatsApp in under a minute.</p>
+    <div class="cta">
+      <a class="btn btn-main" href="#book">📅 Book an appointment</a>
+      <a class="btn btn-line" href="#services">See prices</a>
+    </div>
+  </div>
+  <div class="art">💇‍♀️</div>
+</div></header>
+
+<div class="strip">
+  <span>✨ Certified stylists</span><span>🧴 Professional products</span><span>🕒 Open 6 days</span><span>📍 Easy parking</span>
+</div>
+
+<section id="services"><div class="wrap">
+  <div class="head"><h2>Services &amp; prices</h2><p>Tap “Book” on any service to fill the form instantly.</p></div>
+  <div class="filters" id="filters"></div>
+  <div class="services" id="list"></div>
+</div></section>
+
+<section id="book"><div class="wrap">
+  <div class="booking">
+    <div class="head"><h2>Book your visit</h2><p>We’ll confirm your time on WhatsApp.</p></div>
+    <form id="form">
+      <div class="row">
+        <label>Your name<input id="name" required placeholder="e.g. Maya"></label>
+        <label>Service<select id="service" required></select></label>
+      </div>
+      <div class="row">
+        <label>Preferred day<input id="date" type="date" required></label>
+        <label>Preferred time<select id="time" required></select></label>
+      </div>
+      <label>Notes (optional)<textarea id="notes" rows="2" placeholder="Anything we should know?"></textarea></label>
+      <button class="btn btn-main" type="submit">💬 Send booking on WhatsApp</button>
+      <p class="note">This opens WhatsApp with your request ready to send.</p>
+    </form>
+  </div>
+</div></section>
+
+<section id="visit" style="padding-top:0"><div class="wrap info">
+  <div class="card"><h3>🕒 Hours</h3><div class="hours" id="hours"></div></div>
+  <div class="card"><h3>📍 Location</h3><p>2nd floor, Rose Building<br>Main Road, Your City</p>
+    <p style="margin-top:12px"><a class="btn btn-line" style="padding:8px 14px;font-size:.9rem" href="https://maps.google.com/?q=Beirut" target="_blank" rel="noopener">Open in Maps</a></p></div>
+  <div class="card"><h3>📞 Contact</h3><p>Phone / WhatsApp: +961 00 000 000<br>Instagram: @glowstudio.demo</p>
+    <p style="margin-top:12px"><a class="btn btn-main" id="waCard" style="padding:8px 14px;font-size:.9rem" href="#">Message us</a></p></div>
+</div></section>
+
+<a class="wa-float" id="waFloat" href="#" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>
+</a>
+
+<footer>© <span id="year"></span> Glow Studio · Demo website by <a href="../index.html">Wasel Studio</a></footer>
+
+<script>
+/* ====== EDIT THIS SECTION FOR EACH CLIENT ====== */
+const WHATSAPP = "9610000000";
+const BUSINESS = "Glow Studio";
+const CURRENCY = "$";
+const HOURS = {0:null,1:["10:00","19:00"],2:["10:00","19:00"],3:["10:00","19:00"],4:["10:00","20:00"],5:["10:00","20:00"],6:["09:00","18:00"]};
+const SLOT_MINUTES = 30;
+const SERVICES = [
+  {cat:"Hair",  name:"Women’s haircut",      desc:"Wash, cut & blow-dry", time:"45 min", price:"20"},
+  {cat:"Hair",  name:"Blow-dry",              desc:"Smooth or waves",      time:"30 min", price:"12"},
+  {cat:"Hair",  name:"Root color",            desc:"Single color, roots",  time:"90 min", price:"from 35"},
+  {cat:"Hair",  name:"Balayage",              desc:"Hand-painted highlights", time:"3 h", price:"from 90"},
+  {cat:"Hair",  name:"Keratin treatment",     desc:"Frizz control",        time:"2–3 h", price:"from 70"},
+  {cat:"Nails", name:"Manicure",              desc:"Shape, cuticles, polish", time:"40 min", price:"12"},
+  {cat:"Nails", name:"Gel manicure",          desc:"Long-lasting shine",   time:"60 min", price:"18"},
+  {cat:"Nails", name:"Pedicure",              desc:"Soak, scrub, polish",  time:"50 min", price:"15"},
+  {cat:"Skin",  name:"Classic facial",        desc:"Cleanse, exfoliate, mask", time:"60 min", price:"30"},
+  {cat:"Skin",  name:"Eyebrow shaping",       desc:"Thread or wax",        time:"15 min", price:"5"},
+];
+/* ====== END OF EDITABLE SECTION ====== */
+
+const fmt = p => p.startsWith("from ") ? "from " + CURRENCY + p.slice(5) : CURRENCY + p;
+const wa = msg => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+document.getElementById("waFloat").href = wa(`Hello ${BUSINESS}, I have a question.`);
+document.getElementById("waCard").href = wa(`Hello ${BUSINESS}, I have a question.`);
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Services list + filters
+const cats = ["All", ...new Set(SERVICES.map(s => s.cat))];
+const filters = document.getElementById("filters");
+const list = document.getElementById("list");
+const select = document.getElementById("service");
+function render(cat) {
+  list.innerHTML = SERVICES.map((s, i) => (cat === "All" || s.cat === cat) ? `
+    <div class="svc">
+      <div><h3>${s.name}</h3><p>${s.desc} · ${s.time}</p></div>
+      <div class="right"><div class="price">${fmt(s.price)}</div><button data-i="${i}">Book</button></div>
+    </div>` : "").join("");
+}
+cats.forEach((c, i) => {
+  const b = document.createElement("button");
+  b.className = "chip" + (i === 0 ? " active" : "");
+  b.textContent = c;
+  b.onclick = () => { document.querySelectorAll(".chip").forEach(x => x.classList.remove("active")); b.classList.add("active"); render(c); };
+  filters.appendChild(b);
+});
+render("All");
+select.innerHTML = `<option value="">Choose a service</option>` + SERVICES.map((s, i) => `<option value="${i}">${s.name} — ${fmt(s.price)}</option>`).join("");
+list.addEventListener("click", e => {
+  const i = e.target.dataset.i;
+  if (i === undefined) return;
+  select.value = i;
+  document.getElementById("book").scrollIntoView({behavior:"smooth"});
+  setTimeout(() => document.getElementById("name").focus({preventScroll:true}), 500);
+});
+
+// Date + time slots based on opening hours
+const dateIn = document.getElementById("date");
+const timeSel = document.getElementById("time");
+const pad = n => String(n).padStart(2, "0");
+const toMin = t => +t.split(":")[0] * 60 + +t.split(":")[1];
+const today = new Date();
+dateIn.min = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+function fillSlots() {
+  if (!dateIn.value) { timeSel.innerHTML = `<option value="">Pick a day first</option>`; return; }
+  const d = new Date(dateIn.value + "T12:00:00");
+  const h = HOURS[d.getDay()];
+  if (!h) { timeSel.innerHTML = `<option value="">Closed that day</option>`; return; }
+  let opts = "";
+  for (let m = toMin(h[0]); m + SLOT_MINUTES <= toMin(h[1]); m += SLOT_MINUTES) {
+    const t = `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+    opts += `<option>${t}</option>`;
+  }
+  timeSel.innerHTML = opts;
+}
+dateIn.addEventListener("change", fillSlots);
+fillSlots();
+
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!timeSel.value) { alert("Please choose a day we are open."); return; }
+  const s = SERVICES[select.value];
+  const d = new Date(dateIn.value + "T12:00:00").toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"long"});
+  const notes = document.getElementById("notes").value.trim();
+  const msg = `Hello ${BUSINESS}! I'd like to book:\n• Name: ${document.getElementById("name").value}\n• Service: ${s.name}\n• Day: ${d}\n• Time: ${timeSel.value}` + (notes ? `\n• Notes: ${notes}` : "");
+  window.open(wa(msg), "_blank");
+});
+
+// Hours card
+const days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+document.getElementById("hours").innerHTML = [1,2,3,4,5,6,0].map(d =>
+  `<div class="${d === today.getDay() ? "today" : ""}"><span>${days[d]}</span><span>${HOURS[d] ? HOURS[d].join(" – ") : "Closed"}</span></div>`).join("");
+</script>
+</body>
+</html>

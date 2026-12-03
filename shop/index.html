@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nour Handmade — Bags &amp; Accessories</title>
+<meta name="description" content="Handmade bags, jewelry and gifts. Add to cart and order on WhatsApp. Delivery all over Lebanon.">
+<style>
+  /* ====== EDIT THESE COLORS FOR EACH CLIENT ====== */
+  :root{
+    --bg:#f6f4ef; --card:#ffffff; --ink:#1f2a2e; --muted:#6c7679;
+    --brand:#2f6f62; --brand-soft:#e1eeea; --sale:#d9534f; --line:#e6e2d8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+  button{font-family:inherit}
+
+  /* Top bar */
+  .promo{background:var(--ink);color:#fff;text-align:center;font-size:.85rem;padding:7px}
+  header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{font-weight:800;font-size:1.25rem;letter-spacing:.5px}
+  .brand span{color:var(--brand)}
+  .cart-btn{position:relative;background:var(--ink);color:#fff;border:none;border-radius:99px;padding:9px 16px;font-weight:600;cursor:pointer}
+  .count{position:absolute;top:-6px;right:-6px;background:var(--sale);color:#fff;border-radius:99px;font-size:.72rem;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+  .count.bump{animation:bump .3s}
+  @keyframes bump{50%{transform:scale(1.4)}}
+
+  .hero{padding:34px 0 18px}
+  .hero h1{font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.15}
+  .hero p{color:var(--muted);margin-top:6px}
+
+  /* Filters */
+  .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:10px 0 18px}
+  .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+  .chip{flex:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;color:var(--ink)}
+  .chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+  select{padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:.9rem}
+
+  /* Grid */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding-bottom:40px}
+  @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:18px}}
+  @media(min-width:980px){.grid{grid-template-columns:repeat(4,1fr)}}
+  .p{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .img{aspect-ratio:1/1;display:grid;place-items:center;font-size:64px;position:relative}
+  .badge{position:absolute;top:10px;left:10px;font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:6px;background:#fff}
+  .badge.sale{background:var(--sale);color:#fff}
+  .badge.out{background:#999;color:#fff}
+  .body{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .body h3{font-size:.95rem}
+  .body p{font-size:.8rem;color:var(--muted)}
+  .price{font-weight:700;margin-top:auto}
+  .price s{color:var(--muted);font-weight:400;font-size:.85rem;margin-left:4px}
+  .add{margin-top:8px;padding:9px;border:none;border-radius:10px;background:var(--brand-soft);color:var(--brand);font-weight:700;cursor:pointer}
+  .add:hover{background:var(--brand);color:#fff}
+  .add:disabled{background:#eee;color:#aaa;cursor:not-allowed}
+
+  /* Cart drawer */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.25s;z-index:30}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--card);z-index:31;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}
+  .open .overlay{opacity:1;pointer-events:auto}
+  .open .drawer{transform:none}
+  .d-head{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--line)}
+  .x{background:none;border:none;font-size:1.5rem;cursor:pointer}
+  .items{flex:1;overflow:auto;padding:12px 16px}
+  .line{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+  .line .mini{width:48px;height:48px;border-radius:10px;display:grid;place-items:center;font-size:26px;flex:none}
+  .line .nm{flex:1;font-size:.9rem}
+  .qty{display:flex;align-items:center;gap:6px}
+  .qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700}
+  .d-foot{padding:16px;border-top:1px solid var(--line);display:grid;gap:10px}
+  .d-foot input,.d-foot select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);font-size:.95rem}
+  .sum{display:flex;justify-content:space-between;font-size:.95rem}
+  .sum.total{font-weight:800;font-size:1.1rem}
+  .checkout{padding:14px;border:none;border-radius:12px;background:#25d366;color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
+  .checkout:disabled{background:#bbb}
+  .empty{text-align:center;color:var(--muted);padding:40px 0}
+
+  .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:.9rem;transition:.3s;z-index:25}
+  .toast.show{transform:translate(-50%,0)}
+
+  .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:10px 0 40px}
+  .trust div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:.9rem}
+  .trust b{display:block}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px 0 40px}
+  footer a{color:inherit}
+</style>
+</head>
+<body>
+
+<div class="promo">🚚 Delivery all over Lebanon · Cash on delivery</div>
+<header><div class="wrap">
+  <div class="brand">nour<span>.</span>handmade</div>
+  <button class="cart-btn" id="openCart">🛍️ Cart <span class="count" id="count">0</span></button>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Handmade with love,<br>made to be noticed.</h1>
+    <p>Bags, jewelry and gifts — add to cart and order on WhatsApp.</p>
+  </div>
+
+  <div class="bar">
+    <div class="chips" id="chips"></div>
+    <select id="sort">
+      <option value="pop">Popular</option>
+      <option value="low">Price: low → high</option>
+      <option value="high">Price: high → low</option>
+    </select>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="trust">
+    <div><b>🚚 Delivery</b>All over Lebanon in 2–4 days</div>
+    <div><b>💵 Cash on delivery</b>Or pay by Whish / OMT</div>
+    <div><b>🔁 Easy exchange</b>Within 3 days if unused</div>
+    <div><b>🎁 Gift wrapping</b>Just ask in your order</div>
+  </div>
+</main>
+
+<div id="cartRoot">
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer">
+    <div class="d-head"><h2>Your cart</h2><button class="x" id="closeCart" aria-label="Close">×</button></div>
+    <div class="items" id="items"></div>
+    <div class="d-foot">
+      <input id="cname" placeholder="Your name">
+      <select id="area"></select>
+      <input id="addr" placeholder="Address details (building, floor…)">
+      <div class="sum"><span>Subtotal</span><span id="sub">$0</span></div>
+      <div class="sum"><span>Delivery</span><span id="del">$0</span></div>
+      <div class="sum total"><span>Total</span><span id="tot">$0</span></div>
+      <button class="checkout" id="checkout">💬 Send order on WhatsApp</button>
+    </div>
+  </aside>
+</div>
+
+<div class="toast" id="toast">Added to cart</div>
+
+<footer>© <span id="year"></span> Nour Handmade · Demo website by <a href="../index.html">Wasel Studio</a></footer>
+
+<script>
+/* ====== EDIT THIS SECTION FOR EACH CLIENT ====== */
+const WHATSAPP = "9610000000";
+const BUSINESS = "Nour Handmade";
+const CURRENCY = "$";
+const DELIVERY = {"Beirut":3, "Mount Lebanon":4, "North":5, "South":5, "Bekaa":5};
+// color = background of the product picture (replace "e" emoji with real photos later: img:"photos/bag1.jpg")
+const PRODUCTS = [
+  {id:1, name:"Woven Tote Bag",      cat:"Bags",    price:28, old:35, e:"👜", color:"#f3e3c7", tag:"Sale"},
+  {id:2, name:"Mini Crossbody",      cat:"Bags",    price:22,         e:"👛", color:"#f6d6d6", tag:"New"},
+  {id:3, name:"Beach Straw Bag",     cat:"Bags",    price:30,         e:"🧺", color:"#e8efd8", stock:0},
+  {id:4, name:"Pearl Earrings",      cat:"Jewelry", price:12,         e:"🦪", color:"#e5eef3"},
+  {id:5, name:"Gold Layer Necklace", cat:"Jewelry", price:18, old:22, e:"📿", color:"#f5ecd2", tag:"Sale"},
+  {id:6, name:"Beaded Bracelet Set", cat:"Jewelry", price:9,          e:"💫", color:"#ece3f3"},
+  {id:7, name:"Scented Candle",      cat:"Gifts",   price:10,         e:"🕯️", color:"#f4e6dc", tag:"Bestseller"},
+  {id:8, name:"Gift Box",            cat:"Gifts",   price:25,         e:"🎁", color:"#dcece6"},
+  {id:9, name:"Silk Scrunchies (3)", cat:"Hair",    price:7,          e:"🎀", color:"#f6dfe8"},
+  {id:10,name:"Pearl Hair Clip",     cat:"Hair",    price:6,          e:"✨", color:"#eceae4"},
+];
+/* ====== END OF EDITABLE SECTION ====== */
+
+const $ = id => document.getElementById(id);
+const money = n => CURRENCY + (Math.round(n * 100) / 100);
+const cart = {}; // id -> qty
+let cat = "All";
+
+// Filters
+["All", ...new Set(PRODUCTS.map(p => p.cat))].forEach((c, i) => {
+  const b = document.createElement("button");
+  b.className = "chip" + (i === 0 ? " active" : "");
+  b.textContent = c;
+  b.onclick = () => { cat = c; document.querySelectorAll(".chip").forEach(x => x.classList.toggle("active", x === b)); renderGrid(); };
+  $("chips").appendChild(b);
+});
+$("sort").onchange = renderGrid;
+
+function renderGrid() {
+  let list = PRODUCTS.filter(p => cat === "All" || p.cat === cat);
+  const s = $("sort").value;
+  if (s === "low") list = [...list].sort((a, b) => a.price - b.price);
+  if (s === "high") list = [...list].sort((a, b) => b.price - a.price);
+  $("grid").innerHTML = list.map(p => {
+    const out = p.stock === 0;
+    const badge = out ? `<span class="badge out">Sold out</span>` : p.tag ? `<span class="badge ${p.tag === "Sale" ? "sale" : ""}">${p.tag}</span>` : "";
+    return `<div class="p">
+      <div class="img" style="background:${p.color}">${badge}${p.e}</div>
+      <div class="body"><h3>${p.name}</h3><p>${p.cat}</p>
+        <div class="price">${money(p.price)}${p.old ? `<s>${money(p.old)}</s>` : ""}</div>
+        <button class="add" data-id="${p.id}" ${out ? "disabled" : ""}>${out ? "Sold out" : "Add to cart"}</button>
+      </div></div>`;
+  }).join("");
+}
+$("grid").addEventListener("click", e => {
+  const id = e.target.dataset.id;
+  if (!id) return;
+  cart[id] = (cart[id] || 0) + 1;
+  renderCart();
+  const c = $("count"); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump");
+  const t = $("toast"); t.classList.add("show"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("show"), 1400);
+});
+
+// Cart
+$("area").innerHTML = `<option value="">Delivery area</option>` + Object.keys(DELIVERY).map(a => `<option>${a}</option>`).join("");
+$("area").onchange = renderCart;
+function renderCart() {
+  const ids = Object.keys(cart).filter(id => cart[id] > 0);
+  $("count").textContent = ids.reduce((n, id) => n + cart[id], 0);
+  if (!ids.length) { $("items").innerHTML = `<p class="empty">Your cart is empty 🛍️</p>`; }
+  else $("items").innerHTML = ids.map(id => {
+    const p = PRODUCTS.find(x => x.id == id);
+    return `<div class="line"><div class="mini" style="background:${p.color}">${p.e}</div>
+      <div class="nm">${p.name}<br><small>${money(p.price)}</small></div>
+      <div class="qty"><button data-q="-1" data-id="${id}">−</button><span>${cart[id]}</span><button data-q="1" data-id="${id}">+</button></div></div>`;
+  }).join("");
+  const sub = ids.reduce((s, id) => s + PRODUCTS.find(x => x.id == id).price * cart[id], 0);
+  const del = ids.length && $("area").value ? DELIVERY[$("area").value] : 0;
+  $("sub").textContent = money(sub);
+  $("del").textContent = $("area").value ? money(del) : "Choose area";
+  $("tot").textContent = money(sub + del);
+  $("checkout").disabled = !ids.length;
+}
+$("items").addEventListener("click", e => {
+  const id = e.target.dataset.id; if (!id) return;
+  cart[id] = Math.max(0, cart[id] + Number(e.target.dataset.q));
+  renderCart();
+});
+const root = document.body;
+$("openCart").onclick = () => root.classList.add("open");
+$("closeCart").onclick = $("overlay").onclick = () => root.classList.remove("open");
+
+$("checkout").onclick = () => {
+  const name = $("cname").value.trim(), area = $("area").value, addr = $("addr").value.trim();
+  if (!name || !area || !addr) { $("cname").focus(); $("checkout").textContent = "⚠️ Fill name, area & address"; setTimeout(() => $("checkout").textContent = "💬 Send order on WhatsApp", 1800); return; }
+  const ids = Object.keys(cart).filter(id => cart[id] > 0);
+  const lines = ids.map(id => { const p = PRODUCTS.find(x => x.id == id); return `• ${cart[id]} × ${p.name} — ${money(p.price * cart[id])}`; });
+  const sub = ids.reduce((s, id) => s + PRODUCTS.find(x => x.id == id).price * cart[id], 0);
+  const msg = `Hello ${BUSINESS}! New order 🛍️\n\n${lines.join("\n")}\n\nSubtotal: ${money(sub)}\nDelivery (${area}): ${money(DELIVERY[area])}\nTotal: ${money(sub + DELIVERY[area])}\n\nName: ${name}\nAddress: ${area} — ${addr}`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+};
+
+$("year").textContent = new Date().getFullYear();
+renderGrid(); renderCart();
+</script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mezze Lane Café — Menu</title>
+<meta name="description" content="Fresh Lebanese breakfast, mezze and grills. View our menu and order on WhatsApp.">
+<style>
+  /* ====== EDIT THESE COLORS FOR EACH CLIENT ====== */
+  :root{
+    --bg:#fbf6ee; --card:#ffffff; --ink:#2b2118; --muted:#7a6a5a;
+    --brand:#b5482a; --brand-dark:#8e3519; --accent:#5f7d3a; --line:#eadfce;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  a{color:inherit}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+  /* Hero */
+  .hero{background:linear-gradient(160deg,var(--brand) 0%,var(--brand-dark) 100%);color:#fff;padding:36px 0 28px;text-align:center}
+  .logo{width:72px;height:72px;border-radius:50%;background:#fff;color:var(--brand);display:grid;place-items:center;margin:0 auto 12px;font-size:34px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+  .hero h1{font-size:1.9rem;letter-spacing:.5px}
+  .hero p{opacity:.9;margin-top:4px}
+  .status{display:inline-block;margin-top:12px;padding:4px 12px;border-radius:99px;font-size:.85rem;background:rgba(255,255,255,.18)}
+  .status.open::before{content:"● ";color:#9be27a}
+  .status.closed::before{content:"● ";color:#ffb3a3}
+  .quick{display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:12px;font-weight:600;text-decoration:none;border:none;cursor:pointer;font-size:.95rem}
+  .btn-light{background:#fff;color:var(--brand-dark)}
+  .btn-ghost{background:rgba(255,255,255,.15);color:#fff}
+
+  /* Category tabs */
+  .tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+  .tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
+  .tabs .wrap::-webkit-scrollbar{display:none}
+  .tab{flex:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:.9rem;cursor:pointer;color:var(--ink)}
+  .tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  .search{margin:16px 0 4px}
+  .search input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);font-size:1rem;background:var(--card)}
+
+  /* Menu */
+  section.cat{padding-top:18px;scroll-margin-top:64px}
+  section.cat h2{font-size:1.25rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+  .emoji{flex:none;width:56px;height:56px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:30px}
+  .info{flex:1;min-width:0}
+  .info h3{font-size:1rem}
+  .info p{font-size:.85rem;color:var(--muted)}
+  .tag{display:inline-block;font-size:.7rem;font-weight:700;color:var(--accent);background:#eef3e6;padding:1px 7px;border-radius:6px;margin-left:4px;vertical-align:middle}
+  .price{font-weight:700;color:var(--brand);white-space:nowrap}
+  .empty{display:none;text-align:center;color:var(--muted);padding:30px 0}
+
+  /* Info blocks */
+  .infos{display:grid;gap:12px;margin:28px 0}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .box h2{font-size:1.1rem;margin-bottom:8px}
+  .hours div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+  .hours div:last-child{border:none}
+  .hours .today{font-weight:700;color:var(--brand)}
+
+  /* Floating WhatsApp */
+  .wa-float{position:fixed;right:16px;bottom:16px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:10}
+  .wa-float svg{width:30px;height:30px;fill:#fff}
+
+  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:24px 0 90px}
+  @media(min-width:640px){.infos{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="logo">🫓</div>
+    <h1>Mezze Lane Café</h1>
+    <p>Fresh manakish, mezze &amp; grills since morning</p>
+    <span class="status" id="status">Checking hours…</span>
+    <div class="quick">
+      <a class="btn btn-light" id="waTop" href="#">💬 Order on WhatsApp</a>
+      <a class="btn btn-ghost" href="#location">📍 Location</a>
+      <a class="btn btn-ghost" href="tel:+9610000000">📞 Call</a>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs"><div class="wrap" id="tabs"></div></nav>
+
+<main class="wrap">
+  <div class="search"><input id="search" type="search" placeholder="🔎 Search the menu (e.g. halloumi)"></div>
+  <div id="menu"></div>
+  <p class="empty" id="empty">No dishes match your search.</p>
+
+  <div class="infos">
+    <div class="box">
+      <h2>🕒 Opening hours</h2>
+      <div class="hours" id="hours"></div>
+    </div>
+    <div class="box" id="location">
+      <h2>📍 Find us</h2>
+      <p>Main Street, near the Municipality<br>Your City, Lebanon</p>
+      <p style="margin-top:12px"><a class="btn" style="background:var(--ink);color:#fff" href="https://maps.google.com/?q=Beirut" target="_blank" rel="noopener">Open in Google Maps</a></p>
+    </div>
+  </div>
+</main>
+
+<a class="wa-float" id="waFloat" href="#" aria-label="Order on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>
+</a>
+
+<footer>
+  © <span id="year"></span> Mezze Lane Café · Demo website by <a href="../index.html">Wasel Studio</a>
+</footer>
+
+<script>
+/* ====== EDIT THIS SECTION FOR EACH CLIENT ====== */
+const WHATSAPP = "9610000000";            // client number: country code + number, no + or spaces
+const BUSINESS = "Mezze Lane Café";
+const CURRENCY = "$";
+// day 0 = Sunday ... 6 = Saturday; times in 24h. null = closed
+const HOURS = {0:["08:00","15:00"],1:["07:00","22:00"],2:["07:00","22:00"],3:["07:00","22:00"],4:["07:00","22:00"],5:["07:00","23:00"],6:["08:00","23:00"]};
+const MENU = [
+  {cat:"Breakfast", icon:"🌅", items:[
+    {name:"Zaatar Manousheh", desc:"Thyme, sesame, olive oil", price:1.5, e:"🫓", tag:"Bestseller"},
+    {name:"Cheese Manousheh", desc:"Akkawi & mozzarella", price:2.5, e:"🧀"},
+    {name:"Half & Half", desc:"Zaatar and cheese", price:2, e:"🫓"},
+    {name:"Labneh Wrap", desc:"Labneh, mint, cucumber, olives", price:2.5, e:"🌯"},
+    {name:"Foul Moudammas", desc:"Fava beans, lemon, garlic, olive oil", price:4, e:"🥣"},
+  ]},
+  {cat:"Mezze", icon:"🥗", items:[
+    {name:"Hummus", desc:"Chickpeas, tahini, lemon", price:3.5, e:"🥣"},
+    {name:"Tabbouleh", desc:"Parsley, bulgur, tomato, lemon", price:4, e:"🥗", tag:"Vegan"},
+    {name:"Fattoush", desc:"Crispy bread, sumac, greens", price:4, e:"🥗", tag:"Vegan"},
+    {name:"Grilled Halloumi", desc:"With tomato and mint", price:5, e:"🧀"},
+    {name:"Batata Harra", desc:"Spicy potatoes, coriander, garlic", price:3.5, e:"🥔"},
+  ]},
+  {cat:"Grills", icon:"🔥", items:[
+    {name:"Chicken Tawouk Plate", desc:"Garlic sauce, fries, pickles", price:8, e:"🍢", tag:"Bestseller"},
+    {name:"Kafta Plate", desc:"Grilled minced meat, onions, parsley", price:9, e:"🍢"},
+    {name:"Mixed Grill", desc:"Tawouk, kafta, lahm meshwe", price:13, e:"🍖"},
+    {name:"Tawouk Sandwich", desc:"Garlic, pickles, fries inside", price:4.5, e:"🌯"},
+  ]},
+  {cat:"Desserts", icon:"🍰", items:[
+    {name:"Knefeh", desc:"Warm cheese, semolina, syrup", price:3.5, e:"🍮"},
+    {name:"Mouhallabieh", desc:"Milk pudding, pistachio", price:3, e:"🍮"},
+  ]},
+  {cat:"Drinks", icon:"☕", items:[
+    {name:"Lebanese Coffee", desc:"With cardamom", price:1.5, e:"☕"},
+    {name:"Fresh Lemonade", desc:"With mint", price:2.5, e:"🍋"},
+    {name:"Jallab", desc:"Dates, rose water, pine nuts", price:3, e:"🥤"},
+    {name:"Ayran", desc:"Cold yogurt drink", price:1.5, e:"🥛"},
+  ]},
+];
+/* ====== END OF EDITABLE SECTION ====== */
+
+const waLink = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+const orderMsg = `Hello ${BUSINESS}, I'd like to order:\n- `;
+document.getElementById("waTop").href = waLink(orderMsg);
+document.getElementById("waFloat").href = waLink(orderMsg);
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Build tabs + menu
+const tabs = document.getElementById("tabs");
+const menu = document.getElementById("menu");
+MENU.forEach((c, i) => {
+  const id = "cat-" + i;
+  const t = document.createElement("button");
+  t.className = "tab" + (i === 0 ? " active" : "");
+  t.textContent = c.icon + " " + c.cat;
+  t.onclick = () => document.getElementById(id).scrollIntoView({behavior:"smooth"});
+  t.dataset.target = id;
+  tabs.appendChild(t);
+
+  const s = document.createElement("section");
+  s.className = "cat"; s.id = id;
+  s.innerHTML = `<h2>${c.icon} ${c.cat}</h2>` + c.items.map(it => `
+    <div class="item" data-search="${(it.name + " " + it.desc).toLowerCase()}">
+      <div class="emoji">${it.e}</div>
+      <div class="info"><h3>${it.name}${it.tag ? `<span class="tag">${it.tag}</span>` : ""}</h3><p>${it.desc}</p></div>
+      <div class="price">${CURRENCY}${it.price}</div>
+    </div>`).join("");
+  menu.appendChild(s);
+});
+
+// Highlight active tab while scrolling
+const sections = [...document.querySelectorAll("section.cat")];
+const tabBtns = [...document.querySelectorAll(".tab")];
+window.addEventListener("scroll", () => {
+  let current = sections[0].id;
+  sections.forEach(s => { if (s.getBoundingClientRect().top < 120) current = s.id; });
+  tabBtns.forEach(b => {
+    const on = b.dataset.target === current;
+    if (on && !b.classList.contains("active")) b.scrollIntoView({inline:"center", block:"nearest"});
+    b.classList.toggle("active", on);
+  });
+}, {passive:true});
+
+// Search
+document.getElementById("search").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase();
+  let shown = 0;
+  sections.forEach(s => {
+    let any = false;
+    s.querySelectorAll(".item").forEach(it => {
+      const ok = it.dataset.search.includes(q);
+      it.style.display = ok ? "" : "none";
+      if (ok) { any = true; shown++; }
+    });
+    s.style.display = any ? "" : "none";
+  });
+  document.getElementById("empty").style.display = shown ? "none" : "block";
+});
+
+// Hours + open/closed status
+const days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const now = new Date(), today = now.getDay();
+document.getElementById("hours").innerHTML = [1,2,3,4,5,6,0].map(d => {
+  const h = HOURS[d];
+  return `<div class="${d === today ? "today" : ""}"><span>${days[d]}</span><span>${h ? h[0] + " – " + h[1] : "Closed"}</span></div>`;
+}).join("");
+const st = document.getElementById("status");
+const h = HOURS[today];
+const mins = now.getHours() * 60 + now.getMinutes();
+const toMin = t => +t.split(":")[0] * 60 + +t.split(":")[1];
+if (h && mins >= toMin(h[0]) && mins < toMin(h[1])) { st.textContent = "Open now · until " + h[1]; st.className = "status open"; }
+else { st.textContent = "Closed now"; st.className = "status closed"; }
+</script>
+</body>
+</html>
