@@ -218,6 +218,8 @@ legend{font-weight:700;font-size:1.1rem;margin-bottom:12px;letter-spacing:-.01em
 .pack .for{color:var(--muted);font-size:.95rem;min-height:3em}
 .pack.main .for{color:#AFC0B8}
 .pack .price{font-size:2.6rem;font-weight:750;letter-spacing:-.04em;margin:18px 0 2px;line-height:1}
+.pack .price small{display:inline-block;vertical-align:middle;margin-left:10px;font-size:.78rem;font-weight:600;letter-spacing:0;color:var(--cobalt);background:#E8EBFD;padding:4px 10px;border-radius:999px}
+.pack.main .price small{background:#22352E;color:var(--wa)}
 .pack .time{font-size:.88rem;color:var(--muted)}
 .pack.main .time{color:#AFC0B8}
 .pack ul{list-style:none;margin:24px 0 30px;display:grid;gap:10px;font-size:.97rem}
@@ -523,7 +525,7 @@ footer{margin-top:100px;padding:28px 0;border-top:1px solid rgba(255,255,255,.25
 <section id="pricing"><div class="wrap">
   <div class="sec-head">
     <h2>Simple, fixed pricing</h2>
-    <p>One price agreed upfront, no surprises. Pay half to start and half at launch, by cash, Whish or OMT.</p>
+    <p>One price agreed upfront, no surprises. Launch prices for our first 5 clients. Pay half to start and half at launch, by cash, Whish or OMT.</p>
   </div>
   <div class="packs">
     <div class="pack">
@@ -544,7 +546,7 @@ footer{margin-top:100px;padding:28px 0;border-top:1px solid rgba(255,255,255,.25
       <h3>Website + Social</h3>
       <p class="for">For brands that want the site and their Instagram to match.</p>
       <p class="price" data-price="full">Ask me</p><p class="time">Ready in about a week</p>
-      <ul><li>Everything in Business Website</li><li>Logo touch-up</li><li>5 Instagram post designs</li><li>One month of free updates</li></ul>
+      <ul><li>Everything in Business Website</li><li>Logo touch-up</li><li>5 Instagram post designs</li><li>60 days of free updates</li></ul>
       <a class="btn btn-quiet" data-pk="Website + Social" href="#">Choose Website + Social</a>
     </div>
   </div>
@@ -601,14 +603,15 @@ const ME = {
   whatsapp: "96181990954",       // 961 + number, no + or spaces
   instagram: "https://www.instagram.com/wasel_studio/",   // Leave "" to hide the button
   email: "studiowasel@gmail.com",   // shown as the Email button. Leave "" to hide it
-  prices: {starter:"", website:"", full:""}   // e.g. "$60". Leave "" to show "Ask me"
+  prices: {starter:"$70", website:"$150", full:"$230"},   // Leave "" to show "Ask me"
+  priceTag: "Launch price"                              // small label next to each price. Leave "" to hide it
 };
 /* ===================================================== */
 
 const wa = m => `https://wa.me/${ME.whatsapp}?text=${encodeURIComponent(m)}`;
 const WHO = ME.name || ME.studio;   // who the WhatsApp messages greet
 document.querySelectorAll("[data-studio]").forEach(e => e.textContent = ME.studio);
-document.querySelectorAll("[data-price]").forEach(e => { if (ME.prices[e.dataset.price]) e.textContent = ME.prices[e.dataset.price]; });
+document.querySelectorAll("[data-price]").forEach(e => { const v = ME.prices[e.dataset.price]; if (v) { e.textContent = v; if (ME.priceTag) { const t = document.createElement("small"); t.textContent = ME.priceTag; e.appendChild(t); } } });
 document.querySelectorAll("[data-pk]").forEach(a => { a.href = wa(`Hi ${WHO}, I'm interested in the "${a.dataset.pk}" package. My business: `); a.target = "_blank"; a.rel = "noopener"; });
 document.getElementById("ctaWa").href = wa(`Hi ${WHO}, I'd like a free preview for my business. My Instagram: `);
 const ig = document.getElementById("ctaIg"), mail = document.getElementById("ctaMail");
