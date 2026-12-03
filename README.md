@@ -1,31 +1,29 @@
-# My web design portfolio
+<p align="center"><img src="logo.svg" width="96" alt="Wasel Studio logo"></p>
 
-```
-portfolio/
-├── index.html            ← your portfolio (the page you send to clients)
-├── restaurant/index.html ← sample 1: café QR menu
-├── salon/index.html      ← sample 2: salon booking
-└── shop/index.html       ← sample 3: Instagram shop with cart
-```
+<h1 align="center">Wasel Studio</h1>
+<p align="center"><b>Websites that turn followers into orders.</b><br>واصل — mobile-first websites for Lebanese businesses</p>
+<p align="center"><a href="https://jawadyehyaa.github.io">Visit the website</a></p>
 
-## 1. Put your info in (10 min)
-Open each file in VS Code and search for `EDIT`:
-- `index.html`: `MY_WHATSAPP`, `MY_NAME`, `PRICES`. Also replace every "Your Name", the Instagram link and the email.
-- Each sample: replace "Your Name" in the footer. Keep `WHATSAPP` as your own number for now so you can test the orders.
+## About
 
-WhatsApp number format: `961` + number with no `+`, no spaces and no leading 0. Example: 70 123 456 → `96170123456`.
+Wasel Studio designs and builds fast, mobile-first websites for restaurants, salons and online shops in Lebanon. Customers order or book in a few taps, and every request arrives on the owner's WhatsApp as one clear message.
 
-## 2. Test locally
-Open `index.html` in Chrome. Press F12, then Ctrl+Shift+M to see it as a phone.
+## Live demos
 
-## 3. Put it online for free (GitHub Pages)
-1. Create a GitHub account → **New repository** → name it `portfolio` → Public → Create.
-2. Click **uploading an existing file** and drag in the *contents* of this folder (index.html + the 3 folders). Commit.
-3. Go to **Settings → Pages**, set Source to "Deploy from a branch", choose Branch `main` / `root`, and Save.
-4. After about 1 minute your site is live at `https://YOUR-USERNAME.github.io/portfolio/`
+| Project | What it shows |
+|---|---|
+| [Mezze Lane Café](https://jawadyehyaa.github.io/restaurant/) | QR menu with categories, search, live open/closed status and WhatsApp ordering |
+| [Glow Studio](https://jawadyehyaa.github.io/salon/) | Service menu and a booking form that only offers open time slots |
+| [Nour Handmade](https://jawadyehyaa.github.io/shop/) | Product catalog, cart, delivery fees by area and WhatsApp checkout |
 
-## 4. Make a QR code for the restaurant demo
-Use any free QR generator with the link `https://YOUR-USERNAME.github.io/portfolio/restaurant/`. Print it or show it on your phone when you pitch a café.
+All three are concept projects built to show what a real client site can do.
 
-## 5. Turn a sample into a real client site
-Copy the sample folder and change only the EDIT section (name, menu or services, prices, hours, number) and the colors in `:root`. Swap the emojis for real photos when the client sends them.
+## How it's built
+
+Hand-written HTML, CSS and vanilla JavaScript, with no frameworks or page builders. Each page is lightweight so it loads quickly on mobile data, works on any phone and is hosted on GitHub Pages.
+
+## Contact
+
+WhatsApp: [+961 81 990 954](https://wa.me/96181990954)
+
+© Wasel Studio
