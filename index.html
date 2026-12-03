@@ -216,6 +216,9 @@ legend{font-weight:700;font-size:1.1rem;margin-bottom:12px;letter-spacing:-.01em
 .about{display:grid;grid-template-columns:1fr 1.3fr;gap:64px;align-items:start}
 .mono{aspect-ratio:4/5;border-radius:28px;background:var(--ink);display:grid;place-items:center;color:var(--paper);font-size:clamp(5rem,12vw,9rem);font-weight:800;letter-spacing:-.06em;overflow:hidden;position:relative}
 .mono img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mono .sig{position:absolute;left:20px;right:20px;bottom:20px;background:rgba(242,244,240,.08);border:1px solid #2C3F38;border-radius:18px;padding:16px 20px;letter-spacing:0;text-align:left}
+.mono .sig b{display:block;font-size:1.5rem;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.mono .sig span{display:block;font-size:.92rem;font-weight:400;color:#AFC0B8;margin-top:4px}
 .about h2{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.04em;line-height:1.02;margin-bottom:20px;font-weight:720}
 .about p{color:var(--muted);margin-bottom:14px;max-width:36em}
 .stack{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
@@ -513,11 +516,11 @@ footer{margin-top:100px;padding:28px 0;border-top:1px solid rgba(255,255,255,.25
 
 <!-- ABOUT -->
 <section style="padding-top:0"><div class="wrap about">
-  <div class="mono" id="mono"><svg viewBox="5 5 54 54" style="width:56%;fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round"><path d="M9.5 31 L18.5 42.5 L30 21.5" stroke="#F2F4F0"/><path d="M33 31 L42 42.5 L54.5 21.5" stroke="#25D366"/></svg><!-- To use your photo: <img src="me.jpg" alt="Your name"> --></div>
+  <div class="mono" id="mono"><svg viewBox="5 5 54 54" style="width:52%;margin-top:-12%;fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round"><path d="M9.5 31 L18.5 42.5 L30 21.5" stroke="#F2F4F0"/><path d="M33 31 L42 42.5 L54.5 21.5" stroke="#25D366"/></svg><div class="sig"><b>Jawad</b><span>Founder &amp; developer, Wasel Studio</span></div><!-- To use your photo: put me.jpg in the folder and add <img src="me.jpg" alt="Jawad"> here --></div>
   <div>
-    <h2>One developer. Your project, fully handled.</h2>
-    <p><span data-studio>Wasel Studio</span> is an independent web studio run by a Computer and Communication Engineering student. Websites here are built the way engineers build systems: fast, reliable and designed around how people actually use them.</p>
-    <p>The studio started from one simple observation: great local businesses lose orders every day in their DMs. Every project gets full attention, and you talk directly to the person building your site, from the first message to launch.</p>
+    <h2>Hi, I’m Jawad.</h2>
+    <p>I founded <span data-studio>Wasel Studio</span> while studying Computer and Communication Engineering. I build websites the way engineers build systems: fast, reliable and designed around how people actually use them.</p>
+    <p>I started it after seeing great local businesses lose orders in their DMs every day. When you work with Wasel Studio, you talk to me directly, from the first message to launch.</p>
     <div class="stack"><span>HTML &amp; CSS</span><span>JavaScript</span><span>Responsive design</span><span>Photoshop</span><span>Illustrator</span><span>GitHub</span><span>C++</span><span>Linux</span></div>
   </div>
 </div></section>
@@ -556,7 +559,7 @@ footer{margin-top:100px;padding:28px 0;border-top:1px solid rgba(255,255,255,.25
 <script>
 /* ===================== EDIT THIS ===================== */
 const ME = {
-  name: "",                      // your real first name, optional. Leave "" to show only the studio
+  name: "Jawad",                 // your first name, shown in the About section and WhatsApp greetings
   studio: "Wasel Studio",
   whatsapp: "96181990954",       // 961 + number, no + or spaces
   instagram: "https://www.instagram.com/wasel_studio/",   // Leave "" to hide the button
