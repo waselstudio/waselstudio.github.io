@@ -262,7 +262,7 @@ footer{margin-top:100px;padding:28px 0;border-top:1px solid rgba(255,255,255,.25
     <p class="lead">I design and build fast, mobile-first websites for Lebanese restaurants, salons and shops. Your customers order or book in a few taps, and everything lands on your WhatsApp, ready to confirm.</p>
     <p class="ar">موقع بيشتغل عالموبايل، والطلبات بتوصلك عالواتساب.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="#plan">Plan your website</a>
+      <a class="btn btn-primary" href="preview/">Generate your website</a>
       <a class="btn btn-quiet" href="#work">See the work</a>
     </div>
     <div class="facts">
@@ -539,6 +539,7 @@ footer{margin-top:100px;padding:28px 0;border-top:1px solid rgba(255,255,255,.25
   <p class="ar">ابعتلي اسم صفحتك عالإنستغرام، وبعملك preview ببلاش.</p>
   <div class="actions">
     <a class="btn btn-primary" id="ctaWa" href="#" target="_blank" rel="noopener">Message me on WhatsApp</a>
+    <a class="btn btn-quiet" href="preview/">Generate your preview</a>
     <a class="btn btn-quiet" id="ctaIg" href="#" target="_blank" rel="noopener">Instagram</a>
     <a class="btn btn-quiet" id="ctaMail" href="#">Email</a>
   </div>
@@ -568,7 +569,7 @@ document.querySelectorAll("[data-pk]").forEach(a => { a.href = wa(`Hi ${WHO}, I'
 document.getElementById("ctaWa").href = wa(`Hi ${WHO}, I'd like a free preview for my business. My Instagram: `);
 const ig = document.getElementById("ctaIg"), mail = document.getElementById("ctaMail");
 if (ME.instagram) ig.href = ME.instagram; else ig.remove();
-if (ME.email) mail.href = "mailto:" + ME.email; else mail.remove();
+if (ME.email) { const touch = matchMedia("(pointer:coarse)").matches; mail.href = touch ? "mailto:" + ME.email : "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(ME.email); if (!touch) { mail.target = "_blank"; mail.rel = "noopener"; } } else mail.remove();
 document.getElementById("year").textContent = new Date().getFullYear();
 document.title = `${ME.studio} — Websites that turn followers into orders`;
 
