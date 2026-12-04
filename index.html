@@ -308,7 +308,7 @@ footer{margin-top:100px;padding:28px 0;border-top:1px solid rgba(255,255,255,.25
 .st-panel p{margin-top:14px;font-size:1.1rem;color:color-mix(in oklab,var(--color-ink) 82%,transparent)}
 .st-panel .btn{margin-top:22px}
 .st-right .wrap{display:flex;justify-content:flex-end}
-.st-dusk-scene{color:var(--color-cream)}
+.st-dusk-scene{color:var(--color-cream);text-shadow:0 2px 18px rgba(20,24,48,.55)}
 .st-dusk-scene h2{font-size:clamp(2.2rem,4.6vw,4.2rem);line-height:.98;letter-spacing:-.04em;font-weight:750;max-width:13ch}
 .st-dusk-scene p{margin-top:16px;font-size:1.2rem;max-width:30em;color:color-mix(in oklab,var(--color-cream) 85%,transparent)}
 .st-dusk-scene .btn-quiet{color:var(--color-cream);box-shadow:inset 0 0 0 1.5px var(--color-cream)}
@@ -974,10 +974,10 @@ form.addEventListener("input", plan); form.addEventListener("change", plan); pla
       composer.addPass(new T.ShaderPass(T.GammaCorrectionShader));
     } else { renderer.outputEncoding = T.sRGBEncoding; }
 
-    const shots = [[[0, 11, 25], [0, 0.8, 0]], [[-12, 4.2, 10], [-5.6, 1.4, 1.2]], [[3.6, 5.2, 6.8], [0, 2.6, -3.4]], [[12, 4.2, 10], [5.6, 1.4, 1.2]], [[0, 7.5, 22], [0, 1.4, 0]]];
+    const shots = [[[0, 12, 31], [0, 0.8, 0]], [[-15, 5.5, 14], [-7.6, 1.4, -0.3]], [[5, 6.5, 10.5], [2.35, 2.6, -4.25]], [[15, 5.5, 14], [3.6, 1.4, 2.7]], [[0, 8, 25], [0, 1.4, 0]]];
     const camPos = new T.Vector3(), camLook = new T.Vector3(), va = new T.Vector3(), vb = new T.Vector3();
     const frame = (p) => { const i = Math.min(shots.length - 2, Math.floor(p)), f = smooth(0, 1, p - i); camPos.copy(va.fromArray(shots[i][0])).lerp(vb.fromArray(shots[i + 1][0]), f); camLook.copy(va.fromArray(shots[i][1])).lerp(vb.fromArray(shots[i + 1][1]), f); };
-    const size = () => { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); if (composer) { composer.setSize(w, h); if (composer.setPixelRatio) composer.setPixelRatio(renderer.getPixelRatio()); } cam.aspect = w / h; cam.fov = w / h < 0.75 ? 54 : 38; cam.updateProjectionMatrix(); const wide = w / h > 1.1; shots[0][1] = wide ? [-5.5, 1, 1] : [0, 6.5, 0]; shots[0][0] = wide ? [0, 11, 25] : [0, 12, 30]; shots[4][1] = wide ? [-5.5, 1.4, 0] : [0, 3.6, 0]; };
+    const size = () => { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); if (composer) { composer.setSize(w, h); if (composer.setPixelRatio) composer.setPixelRatio(renderer.getPixelRatio()); } cam.aspect = w / h; cam.fov = w / h < 0.75 ? 54 : 38; cam.updateProjectionMatrix(); const wide = w / h > 1.1; shots[0][1] = wide ? [-8, 1, 1] : [0, 6.5, 0]; shots[0][0] = wide ? [0, 12, 31] : [0, 12, 30]; shots[4][1] = wide ? [-5.5, 1.4, 0] : [0, 3.6, 0]; };
     addEventListener('resize', size); size();
     let mx = 0, my = 0, cur = 0;
     addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
