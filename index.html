@@ -283,8 +283,10 @@ footer{margin-top:100px;padding:28px 0;border-top:1px solid rgba(255,255,255,.25
 <!-- FLOW: 3D intro. Messy messages become one clear order as you scroll. -->
 <style>
 .after-street{position:relative;background:var(--paper)}
-.fl{position:relative;height:440vh;background:#131A2E;color:#FBF5EC;margin-top:-72px}
-.fl-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(80% 70% at 70% 55%,#1F3A55 0%,#1A2440 45%,#10162A 100%)}
+.fl{position:relative;height:540vh;background:#131A2E;color:#FBF5EC;margin-top:-72px}
+.fl-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#131A2E radial-gradient(80% 70% at 70% 55%,rgba(255,255,255,.09),rgba(0,0,0,.28));transition:background-color .7s}
+.fl-tag{display:inline-block;margin-bottom:16px;font-size:.85rem;color:#C3CADB;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 13px}
+@media(max-width:860px){.fl-tag{margin-bottom:8px;font-size:.75rem}}
 #fl-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .fl-copy{position:absolute;inset:72px 0 0;pointer-events:none}
 .fl-copy .wrap{position:relative;height:100%}
@@ -326,21 +328,28 @@ footer{margin-top:100px;padding:28px 0;border-top:1px solid rgba(255,255,255,.25
     <div class="fl-copy"><div class="wrap">
       <div class="fl-step on">
         <h1>Websites that turn followers into <em>orders.</em></h1>
-        <p>For Lebanese restaurants, salons, courts and shops. Scroll to see how.</p>
+        <p>See how yours could look. Scroll through three examples.</p>
         <p class="ar" lang="ar">موقع بيشتغل عالموبايل، والطلبات بتوصلك عالواتساب.</p>
         <div class="fl-actions"><a class="btn btn-primary" href="#plan">Get a free preview</a><a class="btn btn-quiet" href="#work">See the work</a></div>
       </div>
       <div class="fl-step">
-        <h2>“Price?” “Still open?” “Delivery?”</h2>
-        <p>The same questions, all day, in your DMs. Every slow reply can be a lost customer.</p>
+        <span class="fl-tag">Concept example · Coffee shop</span>
+        <h2>A menu you can <em>almost smell.</em></h2>
+        <p>Warm colors, big drinks, one-tap ordering and a live open or closed sign.</p>
       </div>
       <div class="fl-step">
-        <h2>One link answers them <em>for you.</em></h2>
-        <p>Your menu, prices, hours and free times on a fast website built for phones.</p>
+        <span class="fl-tag">Concept example · Perfume store</span>
+        <h2>Every scent, <em>beautifully</em> presented.</h2>
+        <p>A dark, elegant catalogue with scent notes and bottle sizes.</p>
       </div>
       <div class="fl-step">
-        <h2>You get one clear order <em>✓✓</em></h2>
-        <p>It lands on your WhatsApp with everything you need. You just confirm.</p>
+        <span class="fl-tag">Concept example · Clothing</span>
+        <h2>Your new drop, <em>ready to shop.</em></h2>
+        <p>Bold collections, sizes, sold-out labels and checkout on WhatsApp.</p>
+      </div>
+      <div class="fl-step">
+        <h2>Which one looks like <em>yours?</em></h2>
+        <p>Tell me about your business and I’ll send you a free preview.</p>
         <div class="fl-actions"><a class="btn btn-primary" href="preview/">Generate your website</a><a class="btn btn-quiet" href="#work">See the work</a></div>
       </div>
     </div></div>
@@ -800,7 +809,7 @@ function plan() {
 form.addEventListener("input", plan); form.addEventListener("change", plan); plan();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-<script src="flow.js"></script>
+<script src="showcase.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
