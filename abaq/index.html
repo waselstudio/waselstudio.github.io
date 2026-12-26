@@ -102,13 +102,24 @@ dialog[open]{animation:zoom .35s cubic-bezier(.2,.8,.2,1)}@keyframes zoom{from{o
 .hint2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 dialog{max-height:90vh;max-height:90svh;overflow:auto}dialog.has #dImg{width:min(210px,55%);margin:auto}
 .size{margin-top:6px;color:var(--soft);font-size:13px;letter-spacing:.2em;text-transform:uppercase}
-.pyr{display:grid;gap:16px;margin-top:14px}
-.lvl{display:grid;justify-items:center;gap:8px;animation:pop .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.35s + .15s)}
-.tier{width:calc(46% + var(--i)*27%);padding:8px 4px 6px;background:var(--n);color:#fff;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 100%,0 100%);line-height:1.2}
-.tier b{display:block;font:600 1.25rem var(--display);letter-spacing:.12em}.tier small{font-size:11px;letter-spacing:.06em}
-.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.chips span{border:1px solid var(--n);border-radius:30px;padding:3px 12px;font-size:14px;animation:pop .5s both;animation-delay:calc(var(--i)*.35s + var(--j)*.1s + .3s)}
-.lvl p{color:var(--soft);font-size:1rem}
+dialog.has>#dImg{display:none}
+.journey{--t:0;margin-top:8px}
+.scene{position:relative;height:250px}
+.scene img{position:absolute;left:50%;top:50%;width:62%!important;max-width:230px;transform:translate(-50%,-50%);mix-blend-mode:multiply;z-index:1}
+.glow{position:absolute;inset:6% 10%;border-radius:50%;background:radial-gradient(closest-side,var(--n),transparent);opacity:calc(.1 + var(--t)*.32);transform:scale(calc(.85 + var(--t)*.3))}
+.layer{position:absolute;inset:0;z-index:2;pointer-events:none}
+.note{position:absolute;max-width:36%;padding:4px 11px;border:1px solid var(--n);border-radius:30px;background:rgba(255,255,255,.93);font-size:13px;line-height:1.3;opacity:0;transform:scale(.4) translateY(30px);transition:opacity .45s,transform .6s cubic-bezier(.2,1.4,.4,1)}
+.layer.on .note{opacity:1;transform:none;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -7px}}
+.n0{left:0;top:14%}.n1{right:0;top:30%;animation-delay:-.8s!important}.n2{left:0;top:64%;animation-delay:-1.6s!important}.n3{right:0;top:80%;animation-delay:-2.2s!important}
+#time{width:100%;accent-color:var(--n);height:30px;cursor:pointer}
+.stops{display:flex;justify-content:space-between;gap:6px}
+.stops button{background:none;border:0;padding:4px 0;font:400 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);cursor:pointer}
+.stops button.on{color:var(--ink);font-weight:500;box-shadow:0 2px 0 var(--n)}
+.all{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;text-align:left;font-size:14px}
+.all li{padding:7px 12px;border:1px solid var(--line);border-radius:10px;transition:border-color .3s,background .3s}
+.all li.on{border-color:var(--n);background:#fbf8f2}.all b{font:600 1.05rem var(--display);margin-right:4px}
+.all span{display:block;color:var(--soft);font-size:.95rem;text-align:right}
 @media(max-width:760px){nav{gap:14px}nav a:nth-child(2){display:none}header .wrap{flex-wrap:wrap}.brand{font-size:19px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.card h3{font-size:1.15rem}.pic{padding:20px 6px 6px}.off{left:8px;bottom:8px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -168,8 +179,20 @@ const $=id=>document.getElementById(id), price=p=>`<b>$${p[4]}</b><s aria-label=
 const F=[["khas","#efe6d6","#f3ead9","Clean, quiet and classic."],["rumman","#b5121b","#f6dcdc","Rich red, inspired by pomegranate."],["powder","#45cbd8","#dbf1f3","Light and powdery for every day."],["sugar","#e97f92","#f8e0e5","A sweet, playful touch."],["blue","#1673d1","#dce9f8","Fresh and fruity with blueberry."],["rasp","#ee5a3c","#fbe2da","Bright and cheerful raspberry."]];
 const NOTES={"khas": [["Musk, Amber, Birch blossom", "المسك، العنبر، زهرة البتولا"], ["Suede, Lily", "جلد الغزال، زنبق"], ["Rose, Tonka bean", "الورد، فول التونكا"]], "rumman": [["Bergamot, Blackcurrant, Apple", "البرغموت، الكشمش الأسود، التفاح"], ["Cedarwood, Patchouli, Caramel", "خشب الأرز، الباتشولي، الكراميل"], ["Musk, Amber, Pomegranate", "المسك، العنبر، الرمان"]], "powder": [["Jasmine, Ylang-ylang, Rose", "الياسمين، يلانغ يلانغ، الورد"], ["Cedarwood, Iris, Amber", "خشب الأرز، السوسن، العنبر"], ["Musk, Vanilla, Tonka beans, Powdery accord", "المسك، الفانيليا، حبوب التونكا، بودرية"]], "sugar": [["Violet, Rose, Jasmine", "البنفسج، الورد، الياسمين"], ["Amber, Iris, Caramel", "العنبر، السوسن، الكراميل"], ["Musk, Cedarwood, Honey", "المسك، خشب الأرز، العسل"]], "blue": [["Blueberry, Jasmine", "التوت الأزرق، الياسمين"], ["Fruity notes, Cedarwood", "نغمات فاكهية، خشب الأرز"], ["Musk, Cashmere wood", "المسك، خشب الكشمير"]], "rasp": [["Raspberry, Iris blossom", "توت العليق، أزهار السوسن"], ["Vanilla, Red cranberry", "الفانيلا، التوت البري الأحمر"], ["Musk, Fruity notes", "المسك، نغمات فاكهية"]]};
 const TINT={khas:"#b79a62",rumman:"#b5121b",powder:"#1f9fac",sugar:"#c8566c",blue:"#1469c2",rasp:"#d8482a"};
-function notes(k){const n=NOTES[k];if(!n)return"";const L=[["Top","the first spray","مقدمة العطر"],["Heart","as it settles","قلب العطر"],["Base","what stays on you","قاعدة العطر"]];
-return`<p class="size">75 ml</p><div class="pyr" style="--n:${TINT[k]}">`+n.map((x,i)=>`<div class="lvl" style="--i:${i}"><div class="tier"><b>${L[i][0]}</b><small>${L[i][1]}</small></div><div class="chips">${x[0].split(", ").map((c,j)=>`<span style="--j:${j}">${c}</span>`).join("")}</div><p lang="ar"><strong>${L[i][2]}:</strong> ${x[1]}</p></div>`).join("")+"</div>"}
+function notes(k){const n=NOTES[k];if(!n)return"";const L=[["Top","مقدمة العطر"],["Heart","قلب العطر"],["Base","قاعدة العطر"]];
+return`<p class="size">75 ml</p><div class="journey" style="--n:${TINT[k]}">
+<div class="scene"><span class="glow"></span><img src="${src(k)}" alt="">${n.map((x,i)=>`<div class="layer" data-i="${i}">${x[0].split(", ").map((c,j)=>`<span class="note n${j}">${c}</span>`).join("")}</div>`).join("")}</div>
+<input type="range" id="time" min="0" max="200" value="0" aria-label="Scent journey: first spray to hours later">
+<div class="stops"><button type="button" data-i="0">First spray</button><button type="button" data-i="1">As it settles</button><button type="button" data-i="2">Hours later</button></div>
+<ul class="all">${n.map((x,i)=>`<li data-i="${i}"><b>${L[i][0]}</b> ${x[0]}<span lang="ar">${L[i][1]}: ${x[1]}</span></li>`).join("")}</ul></div>`}
+let anim=0;
+function journey(){cancelAnimationFrame(anim);const r=document.getElementById("time");if(!r)return;const box=r.closest(".journey");
+const set=()=>{const i=Math.round(r.value/100);box.querySelectorAll("[data-i]").forEach(el=>el.classList.toggle("on",+el.dataset.i===i));box.style.setProperty("--t",r.value/200)};
+const stop=()=>cancelAnimationFrame(anim);r.oninput=()=>{stop();set()};r.onpointerdown=stop;
+box.querySelectorAll(".stops button").forEach(b=>b.onclick=()=>{stop();r.value=b.dataset.i*100;set()});set();
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+// plays once by itself, pausing on each stage, until the visitor takes over
+let t0=0;const run=t=>{t0=t0||t;const s=(t-t0)/1000,v=s<2?0:s<3?(s-2)*100:s<5?100:s<6?100+(s-5)*100:200;r.value=v;set();if(v<200&&r.isConnected)anim=requestAnimationFrame(run)};anim=requestAnimationFrame(run)}
 function show(t){$("grid").replaceChildren(...P.filter(p=>t=="all"||p[1]==t).map(p=>{const b=document.createElement("button");b.className=p[1]=="c"?"card wide":"card";
 b.innerHTML=`<span class="pic"><img src="${src(p[0])}" alt="${p[2]}"><span class="off">-${Math.round((1-p[4]/p[5])*100)}%</span></span><h3>${p[2]}</h3><span lang="ar">${p[3]}</span>${NOTES[p[0]]?`<span class="hint2">75 ml · Scent notes</span>`:""}<span class="price">${price(p)}</span>`;
 b.onclick=()=>open_(p);return b}));
@@ -219,7 +242,7 @@ const go=n=>{goal=Math.round(goal)+n;auto=0};
 const nearest=i=>((i-front)%N+N+N/2)%N-N/2;
 F.forEach((f,i)=>{const b=document.createElement("button");b.setAttribute("aria-label",P.find(x=>x[0]==f[0])[2]);b.style.setProperty("--d",f[1]);b.onclick=()=>go(Math.round(pos)+nearest(i)-Math.round(goal));$("dots").append(b)});
 $("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);$("view").onclick=()=>open_(info());
-function open_(p){$("dImg").src=src(p[0]);$("dImg").alt=p[2];$("dName").textContent=p[2];$("dAr").textContent=p[3];$("dPrice").innerHTML=price(p);$("dNotes").innerHTML=notes(p[0]);$("dlg").classList.toggle("has",!!NOTES[p[0]]);$("dlg").showModal();$("dlg").scrollTop=0}
+function open_(p){$("dImg").src=src(p[0]);$("dImg").alt=p[2];$("dName").textContent=p[2];$("dAr").textContent=p[3];$("dPrice").innerHTML=price(p);$("dNotes").innerHTML=notes(p[0]);$("dlg").classList.toggle("has",!!NOTES[p[0]]);$("dlg").showModal();$("dlg").scrollTop=0;journey()}
 let lx=0,lt=0,flick=0;
 show3.onpointerdown=e=>{if(e.target.closest("button"))return;down=lx=e.clientX;lt=e.timeStamp;moved=0;flick=0;vel=0};
 show3.onpointermove=e=>{const r=show3.getBoundingClientRect();if(!still){tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5}
